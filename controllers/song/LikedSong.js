@@ -4,11 +4,12 @@ const likedSongService = require('../../service/song/likedSongService')
 const Songs = require("../../models/Songs");
 
 module.exports.LikedSong = async (req, res) => {
-  const { UserID, SongID } = req.body;
+  const { SongID } = req.body;
+  const UserID = req.user._id
   const Now = new Date();
 
   try {
-    const UserLikedSong = await isSongLiked(UserID, SongID);
+    const UserLikedSong = await likedSongService.isSongLiked(UserID, SongID);
 
     if (UserLikedSong !== null) {
       return res.status(200).send({ msg: 'User liked this song before' });
@@ -23,10 +24,10 @@ module.exports.LikedSong = async (req, res) => {
 };
 
 module.exports.getLikedSong = async (req, res) => {
-  const UserID = req.query.UserID;
+  const UserID = req.user._id;
   try {
     const songs = await likedSongService.getLikedSongService(UserID);
-    res.status(200).send(songs);
+    return res.status(200).send(songs);
   } catch (error) {
     return res.status(500).send({ message: error.message });
   }

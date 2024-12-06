@@ -1,10 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const LikedSong = require('.././controllers/song/LikedSong')
+const LikedSong = require('.././controllers/song/LikedSong');
+const verifyToken = require('../middleware/auth');
 
 
 
-router.get('/getLikedSong', LikedSong.getLikedSong)
-router.post('/LikedSong', LikedSong.LikedSong)
+router.get('/getLikedSong', verifyToken, LikedSong.getLikedSong)
+router.post('/LikedSong', verifyToken, LikedSong.LikedSong)
 router.post('/disLikeSong', LikedSong.disLikedSong);
 module.exports = router;

@@ -1,11 +1,4 @@
-const cloudinary = require("./cloudinary");
-const User = require("../../models/users");
-const Song = require("../../models/Songs");
-const iconv = require("iconv-lite");
-const jsmediatags = require("jsmediatags");
-const fs = require("fs");
-const path = require("path");
-const sharp = require("sharp");
+
 const songService = require("../../service/song/songService");
 
 module.exports.getSpecifySong = async (req, res) => {
@@ -23,7 +16,7 @@ module.exports.getSpecifySong = async (req, res) => {
 };
 
 module.exports.getUploadedSongs = async (req, res) => {
-  const { Author_Id } = req.body;
+  const Author_Id = req.user._id;
   try {
     const songs = await songService.getSongsByAuthor(Author_Id);
     res.status(200).json(songs);
@@ -36,7 +29,6 @@ module.exports.getUploadedSongs = async (req, res) => {
 module.exports.getTrackInfo = async (req, res) => {
   try {
     const newSong = await songService.processTrackInfo(req.file);
-    console.log(newSong)
 
     res.status(200).json(newSong);
   } catch (error) {
@@ -52,6 +44,7 @@ module.exports.uploadSong = async (req, res) => {
       artist: req.body.artist,
       thumbnail: req.body.thumbnail,
       genre: req.body.genre,
+      postmanId: req.user._id,
     };
 
     const savedSong = await songService.uploadSongService(songData, req.file);
@@ -79,6 +72,17 @@ module.exports.getTopTrack = async (req, res) => {
   try {
     const topTracks = await songService.getTopTracksService();
     return res.status(200).json(topTracks);
+  } catch (error) {
+    return res.status(500).send(error.message);
+  }
+}
+
+module.exports.listenCount = async (req, res) => {
+  const { SongID } = req.query;
+  console.log(SongID)
+  try {
+    await songService.listenCount(SongID);
+    return res.status(200).json({ message: "Play count updated" });
   } catch (error) {
     return res.status(500).send(error.message);
   }

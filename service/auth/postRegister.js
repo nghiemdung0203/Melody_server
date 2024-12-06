@@ -10,8 +10,8 @@ const postRegisterService = async (req) => {
     }
     const user = await User.create(req.body);
     await user.save();
-    await user.generateAuthToken();
-    return { user };
+    const token = await user.generateAuthToken();
+    return { token };
   } catch (error) {
     console.error(error);
     throw new Error(new Error(error.message));

@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 const UserLikeSong = require("../../models/UserLikeSong");
+const Songs = require("../../models/Songs");
 
 const isSongLiked = async (UserID, SongID) => {
     try {
@@ -32,17 +33,11 @@ const getLikedSongService = async (UserID) => {
     try {
         const LikedSongList = await UserLikeSong.find({
             UserID: mongoose.Types.ObjectId(UserID),
-        });
-        const SongIDList = LikedSongList.map((doc) => doc.SongID);
-        Songs.find({ _id: { $in: SongIDList } }, (err, songs) => {
-            if (err) {
-                throw new Error(err.message)
-            } else {
-                return songs
-            }
-        });
+        }).populate('SongID');
+        const likeSongDetails = LikedSongList.map(song => song.SongID);
+        return likeSongDetails;
     } catch (error) {
-        throw new Error(error.message)
+        throw new Error(error.message);
     }
 }
 

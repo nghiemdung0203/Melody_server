@@ -6,6 +6,9 @@ const AddSongToPlaylistService = async (PlaylistID, SongID) => {
     try {
         const playlist = await Playlist.findById(PlaylistID);
         const song = await Songs.findById(SongID);
+        if (!playlist || !song) {
+            throw new Error("Playlist or song not found");
+        }
 
         const playlistSong = new PlaylistSong({
             PlaylistID,

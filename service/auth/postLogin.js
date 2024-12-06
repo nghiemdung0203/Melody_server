@@ -7,10 +7,7 @@ const postLoginService = async (req) => {
     const user = await User.findOne({ mail: mail.toLowerCase() });
     if (user && (await bcrypt.compare(password, user.password))) {
       const token = await user.generateAuthToken();
-      user.token = token;
-      const userObj = user.toObject();
-      delete userObj.password;
-      return { user: userObj };
+      return { token };
     }
   } catch (error) {
     throw new Error(error.message);
