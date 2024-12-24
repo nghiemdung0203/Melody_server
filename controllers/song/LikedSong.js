@@ -35,7 +35,8 @@ module.exports.getLikedSong = async (req, res) => {
 
 
 module.exports.disLikedSong = async (req, res) => {
-  const { UserID, SongID } = req.body;
+  const { SongID } = req.body;
+  const UserID = req.user._id;
   try {
     const removedLikdesong = await likedSongService.dislikedSongService(UserID, SongID);
     res.status(200).send(removedLikdesong);

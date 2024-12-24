@@ -7,7 +7,7 @@ const PlaylistSchema = new mongoose.Schema({
     ref: "User",
     required: true,
   },
-  Thumbnail: { type: "String", required: true },
+  Thumbnail: { type: "String", trim: true, required: true},
   CreatedAt: { type: "Date", required: true },
   UpdatedAt: { type: "Date" }
 });

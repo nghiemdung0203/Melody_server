@@ -3,15 +3,7 @@ const PlaylistSong = require("../../models/PlaylistSong");
 const GetSongFromPlaylistService = async (playlistID) => {
     try {
         const result = await PlaylistSong.find({ PlaylistID: playlistID })
-            .populate({
-                path: 'PlaylistID',
-                populate: { path: 'AuthorID' }
-            })
-            .populate({
-                path: 'SongID',
-                populate: { path: 'AuthorID' }
-            })
-            .exec();
+            
         const playlistDetails = {
             PlaylistID: result[0].PlaylistID,
         };

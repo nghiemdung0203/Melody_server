@@ -1,15 +1,14 @@
 
 const Playlist = require("../../models/Playlist");
+const PlaylistSong = require("../../models/PlaylistSong");
 
-const DeletePlaylistService = async (PlaylistID) => {
+const DeletePlaylistService = async (UserID, PlaylistID) => {
     try {
-        const playlist = await Playlist.findById(PlaylistID);
-        if (playlist) {
-            await playlist.deleteOne();
-            return "Deleted playlist";
-        } else {
-            throw new Error("No playlist found");
+        const deletePlaylist = await Playlist.findOneAndDelete({_id: PlaylistID,  AuthorID: UserID});
+        if (deletePlaylist) {
+            await PlaylistSong.findByIdAndDelete({PlaylistID})
         }
+        return deletePlaylist;
     } catch (error) {
         throw new Error(error.message);
     }

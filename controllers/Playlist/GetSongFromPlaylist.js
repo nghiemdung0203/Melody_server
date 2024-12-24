@@ -5,8 +5,8 @@ module.exports.GetSongFromPlaylist = async (req, res) => {
   const playlistID = req.query.playlistID;
   try {
     const playlist = await GetSongFromPlaylistService(playlistID);
-    return playlist;
+    return res.status(200).send(playlist);
   } catch (error) {
-    res.status(500).send(error.message);
+    return res.status(500).send(error.message);
   }
 };

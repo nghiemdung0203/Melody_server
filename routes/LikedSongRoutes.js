@@ -7,5 +7,5 @@ const verifyToken = require('../middleware/auth');
 
 router.get('/getLikedSong', verifyToken, LikedSong.getLikedSong)
 router.post('/LikedSong', verifyToken, LikedSong.LikedSong)
-router.post('/disLikeSong', LikedSong.disLikedSong);
+router.post('/disLikeSong', verifyToken, LikedSong.disLikedSong);
 module.exports = router;
